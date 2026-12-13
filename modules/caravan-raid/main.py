@@ -18,7 +18,7 @@ class Raid:
         self.unit_type = "Кавалерия"
         self.unit_count = 50
         self.unit_power = 12
-        self.fatigue = 0                # 0–100
+        self.fatigue = 0                # от 0 до 100
         # Ресурсы игрока (пополняются при успешном грабеже)
         self.resources = {"Дерево": 0, "Еда": 0, "Железо": 0}
         # Снабжение противника (ослабляется при грабеже)
@@ -37,7 +37,7 @@ class Raid:
         if self.unit_count <= 0:
             return "Ошибка: отряд небоеспособен (нет юнитов)."
         if not (0 <= self.fatigue <= 100):
-            return "Ошибка: усталость вне диапазона 0–100."
+            return "Ошибка: усталость вне диапазона от 0 до 100."
         if caravan.guard_count <= 0:
             return "Ошибка: у каравана нет охраны (некорректные данные)."
         if not caravan.cargo:
@@ -45,7 +45,7 @@ class Raid:
         return None
 
     def _player_strength(self):
-        # Усталость снижает эффективную силу: при 100 — вдвое
+        # Усталость снижает эффективную силу: при значении 100 сила уменьшается вдвое
         fatigue_factor = 1.0 - (self.fatigue / 200.0)
         return self.unit_count * self.unit_power * fatigue_factor
 
@@ -61,7 +61,7 @@ class Raid:
         player_str = self._player_strength()
         guard_str = self._guard_strength(caravan)
 
-        # А1: охрана значительно сильнее — отступление
+        # А1: охрана значительно сильнее, поэтому отряд отступает
         if guard_str > player_str * 1.5:
             print("Охрана слишком сильна. Отряд отступает (А1).")
             return "retreat"
@@ -97,8 +97,9 @@ class Raid:
             return "ambush_defeat"
 
 
-def main():
-    raid = Raid()
+def main(raid=None):
+    if raid is None:
+        raid = Raid()
     print("Перехват вражеского каравана (для выхода введите 'exit')")
 
     while True:
@@ -140,6 +141,9 @@ def main():
                     cargo[res] = qty
 
             ambush = input("Есть ли засада? (y/n): ").strip().lower() == "y"
+            if any(name not in raid.resources for name in cargo):
+                print("Ошибка: неизвестный ресурс в грузе.")
+                continue
             caravan = Caravan(cid, "Римская охрана", gcount, gpower, cargo, ambush)
             raid.raid(caravan)
         else:

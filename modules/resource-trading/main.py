@@ -30,7 +30,7 @@ class Market:
         print(f"Успешно куплено {amount} ед. '{resource}' за {total_cost} монет.")
 
     def sell_resource(self, resource, amount):
-        if resource not in self.inventory or self.inventory[resource] < amount:
+        if resource not in self.prices or self.inventory.get(resource, 0) < amount:
             print(f"Ошибка: У вас нет {amount} ед. '{resource}' в инвентаре.")
             return
             
@@ -39,8 +39,9 @@ class Market:
         self.inventory[resource] -= amount
         print(f"Успешно продано {amount} ед. '{resource}'. Получено {total_earn} монет.")
 
-def main():
-    market = Market()
+def main(market=None):
+    if market is None:
+        market = Market()
     print("Добро пожаловать на рынок! (Для выхода введите 'exit')")
     
     while True:
