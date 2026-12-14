@@ -2,10 +2,11 @@ from pathlib import Path
 from runpy import run_path
 
 MODULES = Path(__file__).resolve().parents[2] / "modules"
+scouting = run_path(str(MODULES / "map-scouting" / "main.py"))
 trading = run_path(str(MODULES / "resource-trading" / "main.py"))
 caravans = run_path(str(MODULES / "caravan-raid" / "main.py"))
 
-TITLE = "Торговля ресурсами"
+TITLE = "Главное меню"
 
 
 def main():
@@ -13,6 +14,7 @@ def main():
     inventory = market.inventory
     while True:
         print(f"\n{TITLE}")
+        print("1. Карта и разведка")
         print("2. Торговля ресурсами")
         print("3. Перехват каравана")
         print("0. Выход")
@@ -20,6 +22,8 @@ def main():
 
         if choice == "0":
             return
+        elif choice == "1":
+            scouting["main"]()
         elif choice == "2":
             trading["main"](market)
         elif choice == "3":
