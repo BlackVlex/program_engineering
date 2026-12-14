@@ -12,6 +12,8 @@ TITLE = "Главное меню"
 def main():
     market = trading["Market"]()
     inventory = market.inventory
+    raid = caravans["Raid"]()
+    raid.resources = inventory
     while True:
         print(f"\n{TITLE}")
         print("1. Карта и разведка")
@@ -27,8 +29,6 @@ def main():
         elif choice == "2":
             trading["main"](market)
         elif choice == "3":
-            raid = caravans["Raid"]()
-            raid.resources = inventory
             caravans["main"](raid)
         else:
             print("Нет такого пункта меню.")
