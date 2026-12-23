@@ -1,0 +1,48 @@
+Дата: 2026-12-24T01:20:34.141096+03:00
+Коммит: edda13a0d9ce13dd017081ea2e1b93eba0b18c23
+Команда: C:\Python315\python.exe tests/container/diagnostics.py pz9-app:local
+$ docker create -i --name pz9-diag-b002d454 pz9-app:local
+b14dd7046cbacff224a0bb8624ab00c543d058f6d862c77d4dbd326503d6afc0
+Exit code: 0
+$ docker start -a -i pz9-diag-b002d454
+
+Главное меню
+1. Карта и разведка
+2. Торговля ресурсами
+3. Перехват каравана
+0. Выход
+Выберите пункт: Exit code: 0
+$ docker ps -a --filter name=pz9-diag-b002d454
+CONTAINER ID   IMAGE           COMMAND                  CREATED                  STATUS                              PORTS     NAMES
+b14dd7046cba   pz9-app:local   "python projects/src…"   Less than a second ago   Exited (0) Less than a second ago             pz9-diag-b002d454
+Exit code: 0
+$ docker inspect --format {{.State.Status}} {{.State.ExitCode}} pz9-diag-b002d454
+exited 0
+Exit code: 0
+$ docker logs pz9-diag-b002d454
+
+Главное меню
+1. Карта и разведка
+2. Торговля ресурсами
+3. Перехват каравана
+0. Выход
+Выберите пункт: Exit code: 0
+$ docker run --rm --entrypoint python pz9-app:local -c raise SystemExit(7)
+Exit code: 7
+$ docker start -a -i pz9-diag-b002d454
+
+Главное меню
+1. Карта и разведка
+2. Торговля ресурсами
+3. Перехват каравана
+0. Выход
+Выберите пункт: Exit code: 0
+$ docker inspect --format {{.Config.User}} {{.State.ExitCode}} pz9-diag-b002d454
+appuser 0
+Exit code: 0
+$ docker rm -f pz9-diag-b002d454
+pz9-diag-b002d454
+Exit code: 0
+Diagnostics and recovery: PASS
+
+Exit code: 0
