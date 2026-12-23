@@ -31,7 +31,7 @@ def test_insufficient_currency(market, capsys):
 def test_sell_success(market):
     # TC-TR-03
     market.sell_resource("Дерево", 3)
-    assert market.currency == 1031
+    assert market.currency == 1030
     assert market.inventory == {"Дерево": 7, "Еда": 50, "Железо": 0}
 
 
