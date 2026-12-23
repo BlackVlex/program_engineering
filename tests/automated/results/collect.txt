@@ -1,0 +1,43 @@
+Команда: python -m pytest --collect-only -q
+Коммит: ceedd35c8ef9aca4e67aee128036579549694270
+Код выхода: 0
+
+tests/automated/test_caravan.py::test_successful_raid
+tests/automated/test_caravan.py::test_retreat
+tests/automated/test_caravan.py::test_ambush_defeat
+tests/automated/test_caravan.py::test_ambush_victory
+tests/automated/test_caravan.py::test_guard_count_boundary[TC-RAID-05]
+tests/automated/test_caravan.py::test_guard_count_boundary[TC-RAID-06]
+tests/automated/test_caravan.py::test_empty_cargo
+tests/automated/test_caravan.py::test_duplicate_caravan_id
+tests/automated/test_caravan.py::test_invalid_ambush_flag
+tests/automated/test_caravan.py::test_unknown_cargo
+tests/automated/test_integration.py::test_raid_sell_shared_inventory_and_scouting
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-01]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-02]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-03]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-04]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-07]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-08]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-09]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-10]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-05]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-06]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-11]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-12]
+tests/automated/test_map.py::test_reconnaissance
+tests/automated/test_map.py::test_no_reconnaissance
+tests/automated/test_map.py::test_noninteger_coordinates
+tests/automated/test_map.py::test_unknown_action
+tests/automated/test_trading.py::test_buy_success
+tests/automated/test_trading.py::test_insufficient_currency
+tests/automated/test_trading.py::test_sell_success
+tests/automated/test_trading.py::test_sell_more_than_inventory
+tests/automated/test_trading.py::test_zero_quantity_cli
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-06]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-07]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-08]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-09]
+tests/automated/test_trading.py::test_unknown_resource
+
+37 tests collected in 0.28s
