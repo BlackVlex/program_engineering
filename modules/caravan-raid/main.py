@@ -23,6 +23,7 @@ class Raid:
         self.resources = {"Дерево": 0, "Еда": 0, "Железо": 0}
         # Снабжение противника (ослабляется при грабеже)
         self.enemy_supply = 100
+        self.looted_ids = set()
 
     def show_status(self):
         print("\n--- Статус отряда ---")
@@ -32,7 +33,7 @@ class Raid:
         print(f"Снабжение противника: {self.enemy_supply}")
 
     def _validate_raid(self, caravan):
-        if caravan.looted:
+        if caravan.looted or caravan.caravan_id in self.looted_ids:
             return "Ошибка: караван уже разграблен."
         if self.unit_count <= 0:
             return "Ошибка: отряд небоеспособен (нет юнитов)."
@@ -85,6 +86,7 @@ class Raid:
             supply_drop = min(self.enemy_supply, sum(loot.values()) * 2)
             self.enemy_supply -= supply_drop
             caravan.looted = True
+            self.looted_ids.add(caravan.caravan_id)
 
             print(f"Победа! Потери: {losses} юнитов.")
             print(f"Захвачено: {loot}. Снабжение противника -{supply_drop}.")
@@ -140,7 +142,11 @@ def main(raid=None):
                 if qty > 0:
                     cargo[res] = qty
 
-            ambush = input("Есть ли засада? (y/n): ").strip().lower() == "y"
+            ambush_flag = input("Есть ли засада? (y/n): ").strip().lower()
+            if ambush_flag not in {"y", "n"}:
+                print("Ошибка: Введите y или n.")
+                continue
+            ambush = ambush_flag == "y"
             if any(name not in raid.resources for name in cargo):
                 print("Ошибка: неизвестный ресурс в грузе.")
                 continue
