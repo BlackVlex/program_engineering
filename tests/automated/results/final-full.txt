@@ -1,0 +1,53 @@
+Дата: 2026-12-24T00:39:21+03:00
+Коммит: 1a2da909be0c8288917a9917438bb1cde2d7d712
+Python 3.14.10; pytest 9.0.2
+Команда: python -m pytest -v
+Код выхода: 0
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.0.2, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pytest.ini
+testpaths: tests/automated
+collecting ... collected 37 items
+
+tests/automated/test_caravan.py::test_successful_raid PASSED             [  2%]
+tests/automated/test_caravan.py::test_retreat PASSED                     [  5%]
+tests/automated/test_caravan.py::test_ambush_defeat PASSED               [  8%]
+tests/automated/test_caravan.py::test_ambush_victory PASSED              [ 10%]
+tests/automated/test_caravan.py::test_guard_count_boundary[TC-RAID-05] PASSED [ 13%]
+tests/automated/test_caravan.py::test_guard_count_boundary[TC-RAID-06] PASSED [ 16%]
+tests/automated/test_caravan.py::test_empty_cargo PASSED                 [ 18%]
+tests/automated/test_caravan.py::test_duplicate_caravan_id PASSED        [ 21%]
+tests/automated/test_caravan.py::test_invalid_ambush_flag PASSED         [ 24%]
+tests/automated/test_caravan.py::test_unknown_cargo PASSED               [ 27%]
+tests/automated/test_integration.py::test_raid_sell_shared_inventory_and_scouting PASSED [ 29%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-01] PASSED [ 32%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-02] PASSED [ 35%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-03] PASSED [ 37%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-04] PASSED [ 40%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-07] PASSED [ 43%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-08] PASSED [ 45%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-09] PASSED [ 48%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-10] PASSED [ 51%]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-05] PASSED        [ 54%]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-06] PASSED        [ 56%]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-11] PASSED        [ 59%]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-12] PASSED        [ 62%]
+tests/automated/test_map.py::test_reconnaissance PASSED                  [ 64%]
+tests/automated/test_map.py::test_no_reconnaissance PASSED               [ 67%]
+tests/automated/test_map.py::test_noninteger_coordinates PASSED          [ 70%]
+tests/automated/test_map.py::test_unknown_action PASSED                  [ 72%]
+tests/automated/test_trading.py::test_buy_success PASSED                 [ 75%]
+tests/automated/test_trading.py::test_insufficient_currency PASSED       [ 78%]
+tests/automated/test_trading.py::test_sell_success PASSED                [ 81%]
+tests/automated/test_trading.py::test_sell_more_than_inventory PASSED    [ 83%]
+tests/automated/test_trading.py::test_zero_quantity_cli PASSED           [ 86%]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-06] PASSED    [ 89%]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-07] PASSED    [ 91%]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-08] PASSED    [ 94%]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-09] PASSED    [ 97%]
+tests/automated/test_trading.py::test_unknown_resource PASSED            [100%]
+
+============================= 37 passed in 0.13s ==============================

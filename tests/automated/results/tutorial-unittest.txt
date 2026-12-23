@@ -1,0 +1,11 @@
+Команда: python -m unittest discover -s unittest_exercise -v
+Коммит: ceedd35c8ef9aca4e67aee128036579549694270
+Код выхода: 0
+
+test_invalid_quantity (test_inventory_unittest.ReserveTests.test_invalid_quantity) ... ok
+test_success (test_inventory_unittest.ReserveTests.test_success) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

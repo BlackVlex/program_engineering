@@ -1,0 +1,17 @@
+Дата: 2026-12-24T00:39:24+03:00
+Коммит: 1a2da909be0c8288917a9917438bb1cde2d7d712
+Python 3.14.10; pytest 9.0.2
+Команда: python -m pytest -m integration -v
+Код выхода: 0
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.0.2, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pytest.ini
+testpaths: tests/automated
+collecting ... collected 37 items / 36 deselected / 1 selected
+
+tests/automated/test_integration.py::test_raid_sell_shared_inventory_and_scouting PASSED [100%]
+
+====================== 1 passed, 36 deselected in 0.04s =======================

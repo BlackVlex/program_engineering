@@ -1,0 +1,6 @@
+Команда: python -m pytest -m smoke -q
+Коммит: ceedd35c8ef9aca4e67aee128036579549694270
+Код выхода: 0
+
+...                                                                      [100%]
+3 passed, 34 deselected in 0.11s

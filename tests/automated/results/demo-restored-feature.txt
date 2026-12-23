@@ -1,0 +1,6 @@
+Команда: python -m pytest -m not smoke -q
+Коммит: cc39b553f1ed964ec7a14dd3d564247876b0bf6d
+Код выхода: 0
+
+..................................                                       [100%]
+34 passed, 3 deselected in 0.30s

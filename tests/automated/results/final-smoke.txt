@@ -1,0 +1,8 @@
+Дата: 2026-12-24T00:39:22+03:00
+Коммит: 1a2da909be0c8288917a9917438bb1cde2d7d712
+Python 3.14.10; pytest 9.0.2
+Команда: python -m pytest -m smoke -q
+Код выхода: 0
+
+...                                                                      [100%]
+3 passed, 34 deselected in 0.02s
