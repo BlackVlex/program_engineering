@@ -1,0 +1,76 @@
+name: Docker delivery
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test in container
+        run: |
+          docker build -f Dockerfile.test -t pz9-tests:ci .
+          docker run --rm pz9-tests:ci
+      - name: Build runtime image
+        run: |
+          docker build -t pz9-app:ci \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" .
+      - name: Smoke runtime image
+        run: python tests/container/smoke_runtime.py pz9-app:ci
+      - name: Save verified image
+        if: github.event_name == 'push'
+        run: docker save -o pz9-image.tar pz9-app:ci
+      - name: Upload verified image
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-image
+          path: pz9-image.tar
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify-image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-image
+      - name: Load verified image
+        run: docker load -i pz9-image.tar
+      - name: Publish to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${GITHUB_SHA}"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          docker tag pz9-app:ci "$IMAGE"
+          docker push "$IMAGE" | tee publish.log
+          DIGEST=$(grep -oE 'digest: sha256:[0-9a-f]{64}' publish.log | tail -n 1 | awk '{print $2}')
+          test -n "$DIGEST"
+          printf 'Tag: %s\nDigest: %s\nImage: ghcr.io/%s@%s\nCommit: %s\n' "$IMAGE" "$DIGEST" "${GITHUB_REPOSITORY,,}" "$DIGEST" "$GITHUB_SHA" | tee image-metadata.txt
+          cat image-metadata.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload image metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-metadata
+          path: image-metadata.txt
+          if-no-files-found: error
+          retention-days: 7
