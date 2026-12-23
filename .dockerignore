@@ -1,0 +1,24 @@
+# Локальная среда, история, отчёты и секреты
+.git
+.github
+.venv
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.log
+**/*.tar
+**/*.sqlite*
+**/*.db
+source-material/
+docs/
+projects/docs/
+teams/
+tests/manual/
+tests/automated/results/
+tests/container/results/
