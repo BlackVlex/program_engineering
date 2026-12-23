@@ -1,0 +1,42 @@
+Дата: 2026-12-23T23:58:49+03:00
+Коммит: 576899b99de4ecc95b99ee476f0bd0cacafa2dbb
+Python 3.15.2; pytest 9.0.2
+Команда: python -m pytest -v
+Код выхода: 0
+
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.0.2, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pytest.ini
+testpaths: tests/automated
+collecting ... collected 26 items
+
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-01] PASSED [  3%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-02] PASSED [  7%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-03] PASSED [ 11%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-04] PASSED [ 15%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-07] PASSED [ 19%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-08] PASSED [ 23%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-09] PASSED [ 26%]
+tests/automated/test_map.py::test_inspection_boundaries[TC-MAP-10] PASSED [ 30%]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-05] PASSED        [ 34%]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-06] PASSED        [ 38%]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-11] PASSED        [ 42%]
+tests/automated/test_map.py::test_outside_japan[TC-MAP-12] PASSED        [ 46%]
+tests/automated/test_map.py::test_reconnaissance PASSED                  [ 50%]
+tests/automated/test_map.py::test_no_reconnaissance PASSED               [ 53%]
+tests/automated/test_map.py::test_noninteger_coordinates PASSED          [ 57%]
+tests/automated/test_map.py::test_unknown_action PASSED                  [ 61%]
+tests/automated/test_trading.py::test_buy_success PASSED                 [ 65%]
+tests/automated/test_trading.py::test_insufficient_currency PASSED       [ 69%]
+tests/automated/test_trading.py::test_sell_success PASSED                [ 73%]
+tests/automated/test_trading.py::test_sell_more_than_inventory PASSED    [ 76%]
+tests/automated/test_trading.py::test_zero_quantity_cli PASSED           [ 80%]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-06] PASSED    [ 84%]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-07] PASSED    [ 88%]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-08] PASSED    [ 92%]
+tests/automated/test_trading.py::test_buy_boundaries[TC-TR-09] PASSED    [ 96%]
+tests/automated/test_trading.py::test_unknown_resource PASSED            [100%]
+
+============================= 26 passed in 0.16s ==============================
