@@ -1,0 +1,39 @@
+.............................F.......                                    [100%]
+
+=================================== FAILURES ===================================
+
+______________________________ test_sell_success _______________________________
+
+
+
+market = <<run_path>.Market object at 0x76613852a000>
+
+
+
+    def test_sell_success(market):
+
+        # TC-TR-03
+
+        market.sell_resource("Дерево", 3)
+
+>       assert market.currency == 1031
+
+E       assert 1030 == 1031
+
+E        +  where 1030 = <<run_path>.Market object at 0x76613852a000>.currency
+
+
+
+tests/automated/test_trading.py:34: AssertionError
+
+----------------------------- Captured stdout call -----------------------------
+
+Успешно продано 3 ед. 'Дерево'. Получено 30 монет.
+
+=========================== short test summary info ============================
+
+FAILED tests/automated/test_trading.py::test_sell_success - assert 1030 == 1031
+
+1 failed, 36 passed in 0.33s
+
+Exit code: 1

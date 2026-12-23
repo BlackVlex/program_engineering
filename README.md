@@ -1,6 +1,6 @@
 # Римско-Бразильская война: Стратегический экшен от 2-го лица
 
-**Репозиторий проекта:** [https://github.com/BlackVlex/program_engineering](https://github.com/BlackVlex/program_engineering)  
+**Репозиторий проекта:** [https://github.com/BlackVlex/program_engineering](https://github.com/BlackVlex/program_engineering)
 **Площадка:** GitHub (выбрана из-за удобной системы Pull Requests, Issues и интеграции с VS Code).
 
 ## Назначение продукта
@@ -49,3 +49,7 @@ python projects/src/app.py
 На актуальной рабочей ветке запуск приложения выполняется командой `python projects/src/app.py`. Инструкция ПЗ6 выше относится к исторической интеграционной сборке.
 
 [Тестовый раздел](tests/README.md) содержит команды установки pytest, полного, smoke и интеграционного запусков. [Общий отчёт ПЗ №8](docs/md/pz8-report.md) и [журнал CI](tests/automated/ci-log.md) описывают три workflow, связь с ПЗ7 и реальные локальные результаты.
+
+## ПЗ №9. Контейнеризация и доставка
+
+[Запуск Docker, диагностика и CD](projects/docs/container-delivery.md). [Контейнерные тесты](tests/container/README.md). [Отчёт ПЗ9](docs/md/pz9-report.md).
