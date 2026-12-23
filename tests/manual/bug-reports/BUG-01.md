@@ -15,3 +15,12 @@
 [Первоначальный лог](../test-results/logs/run-01/TC-RAID-08.txt), [лог воспроизведения](../test-results/logs/reproduce/TC-RAID-08.txt).
 
 Severity: Высокая. Priority: Высокий: повторная добыча нарушает экономику. Статус: Open. Ожидает согласования и отдельной ветки исправления.
+
+
+## Подтверждение исправления
+
+Дата: 2026-12-23T22:57:28+03:00. Issue [#17](https://github.com/BlackVlex/program_engineering/issues/17). Исправление [ac57fac](https://github.com/BlackVlex/program_engineering/commit/ac57fac8557ec14be5dcaa81dfbdacff33b938b2), [PR #19](https://github.com/BlackVlex/program_engineering/pull/19). Проверенная опубликованная версия: `a55fc71c7e22e52b9000b3259edfe131cfdcbc6d`.
+
+Повторная проверка TC-RAID-08 / 03: Passed. Повторный грабёж ID 7 отклонён. Остаток железа 3, отряд 47, снабжение 94.
+
+[Журнал](../test-results/ignatushin-run-03.md), [полный лог](../test-results/logs/run-03/TC-RAID-08.txt). Статус дефекта: Verified (устранение подтверждено). Актуальное состояние Issue доступно по ссылке.
