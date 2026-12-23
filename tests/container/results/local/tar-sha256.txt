@@ -1,0 +1,5 @@
+Algorithm : SHA256
+
+Hash      : A36262EC503927C1FB6B5C88BF2CDB54E4759BF0D6A65A7ED8A865FE8226BB5B
+
+Path      : <ПЗ9>/Локальный_образ\pz9-app.tar

@@ -147,3 +147,75 @@ Dockerfile.test и Docker delivery workflow. Реальные 37 passed, exit 0.
 Локальные результаты получены при подготовке задания. Личное ревью, удалённые ссылки, CI и фактические результаты публикации будут добавлены после выполнения этапов.
 
 Кандидат 01b54ef3277e66310451d2fa2ce1c82a9b4078eb. pytest exit 0.
+
+# ПЗ9. Подтверждения этапов
+
+## Фактические ссылки на PR и проверки
+
+runtime: https://github.com/BlackVlex/program_engineering/pull/29
+
+quality: success https://github.com/BlackVlex/program_engineering/actions/runs/51452093503/job/158995841747
+
+Review: Vovangg APPROVED https://github.com/BlackVlex/program_engineering/pull/29#pullrequestreview-6487808354
+
+tests: https://github.com/BlackVlex/program_engineering/pull/30
+
+quality: success https://github.com/BlackVlex/program_engineering/actions/runs/51452962680/job/158998770595
+
+Review: 26ivanP APPROVED https://github.com/BlackVlex/program_engineering/pull/30#pullrequestreview-6487861041
+
+cd: https://github.com/BlackVlex/program_engineering/pull/31
+
+verify-image: success https://github.com/BlackVlex/program_engineering/actions/runs/51453511912/job/159000676803
+
+quality: success https://github.com/BlackVlex/program_engineering/actions/runs/51453511796/job/159000676353
+
+Review: BlackVlex APPROVED https://github.com/BlackVlex/program_engineering/pull/31#pullrequestreview-6487893977
+
+demo: https://github.com/BlackVlex/program_engineering/pull/32
+
+verify-image: success https://github.com/BlackVlex/program_engineering/actions/runs/51458619423/job/159017979850
+
+quality: success https://github.com/BlackVlex/program_engineering/actions/runs/51458619421/job/159017979602
+
+delivery: https://github.com/BlackVlex/program_engineering/pull/33
+
+quality: success https://github.com/BlackVlex/program_engineering/actions/runs/51463326571/job/159033915766
+
+verify-image: success https://github.com/BlackVlex/program_engineering/actions/runs/51463326512/job/159033915743
+
+Review: Vovangg APPROVED https://github.com/BlackVlex/program_engineering/pull/33#pullrequestreview-6488453522
+
+Demo commit: https://github.com/BlackVlex/program_engineering/commit/bb223a9e2231a8409a5064709c7e663b5a10c974
+
+quality: failure https://github.com/BlackVlex/program_engineering/actions/runs/51458363156/job/159017087972
+
+verify-image: failure https://github.com/BlackVlex/program_engineering/actions/runs/51458363128/job/159017086744
+
+Demo commit: https://github.com/BlackVlex/program_engineering/commit/f55d6aec7c5d9cb59888a7fe3b9f462e99350103
+
+verify-image: success https://github.com/BlackVlex/program_engineering/actions/runs/51458619423/job/159017979850
+
+quality: success https://github.com/BlackVlex/program_engineering/actions/runs/51458619421/job/159017979602
+
+Push main Smoke main: success https://github.com/BlackVlex/program_engineering/actions/runs/51452318995
+
+Push main Smoke main: success https://github.com/BlackVlex/program_engineering/actions/runs/51453135822
+
+Push main Docker delivery: success https://github.com/BlackVlex/program_engineering/actions/runs/51453733533
+
+Push main Smoke main: success https://github.com/BlackVlex/program_engineering/actions/runs/51453733619
+
+Push main Smoke main: success https://github.com/BlackVlex/program_engineering/actions/runs/51463428400
+
+Push main Docker delivery: success https://github.com/BlackVlex/program_engineering/actions/runs/51463427577
+
+Защита: Active ruleset protect-main на main: обязательный PR, 1 approve, обязательные checks quality и verify-image, пустой bypass list; красный PR #32 закрыт без merge
+
+# delivery
+
+Участник: Суркин Илья.
+
+GHCR digest: ghcr.io/blackvlex/program_engineering@sha256:d51022c911f144e3f28f40ff7005c2d5cf17771661d3201933c3f21bd01f13d7
+CI: https://github.com/BlackVlex/program_engineering/actions/runs/51453733533
+Ревизия: 141a1b2bc1a2413b812fc4ef818f05a157f1e9ab. Smoke PASS.

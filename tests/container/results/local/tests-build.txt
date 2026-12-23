@@ -1,0 +1,155 @@
+#0 building with "desktop-linux" instance using docker driver
+
+
+
+#1 [internal] load build definition from Dockerfile.test
+
+#1 transferring dockerfile: 531B 0.0s done
+
+#1 DONE 0.0s
+
+
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+
+#2 DONE 1.9s
+
+
+
+#3 [internal] load .dockerignore
+
+#3 transferring context: 404B 0.0s done
+
+#3 DONE 0.0s
+
+
+
+#4 [internal] load build context
+
+#4 transferring context: 27.50kB 0.1s done
+
+#4 DONE 0.1s
+
+
+
+#5 [1/8] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+
+#5 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.1s done
+
+#5 DONE 0.1s
+
+
+
+#6 [2/8] WORKDIR /app
+
+#6 CACHED
+
+
+
+#7 [3/8] COPY requirements.txt requirements-dev.txt ./
+
+#7 DONE 0.1s
+
+
+
+#8 [4/8] RUN python -m pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt     && useradd --create-home --uid 10001 appuser
+
+#8 4.083 Collecting pytest==9.0.2 (from -r requirements-dev.txt (line 1))
+
+#8 4.787   Downloading pytest-9.0.2-py3-none-any.whl.metadata (7.6 kB)
+
+#8 4.962 Collecting iniconfig>=1.0.1 (from pytest==9.0.2->-r requirements-dev.txt (line 1))
+
+#8 5.115   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+
+#8 5.358 Collecting packaging>=22 (from pytest==9.0.2->-r requirements-dev.txt (line 1))
+
+#8 5.519   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+
+#8 5.685 Collecting pluggy<2,>=1.5 (from pytest==9.0.2->-r requirements-dev.txt (line 1))
+
+#8 5.862   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+
+#8 6.167 Collecting pygments>=2.7.2 (from pytest==9.0.2->-r requirements-dev.txt (line 1))
+
+#8 6.291   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+
+#8 6.469 Downloading pytest-9.0.2-py3-none-any.whl (374 kB)
+
+#8 6.952 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+
+#8 7.105 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+
+#8 7.410 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+
+#8 7.585 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+
+#8 11.15    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 301.8 kB/s eta 0:00:00
+
+#8 11.19 Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+
+#8 12.71 Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.0.2
+
+#8 12.71 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+#8 13.52
+
+#8 13.52 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+
+#8 13.52 [notice] To update, run: pip install --upgrade pip
+
+#8 DONE 13.8s
+
+
+
+#9 [5/8] COPY modules/ ./modules/
+
+#9 DONE 0.1s
+
+
+
+#10 [6/8] COPY projects/src/ ./projects/src/
+
+#10 DONE 0.1s
+
+
+
+#11 [7/8] COPY pytest.ini ./
+
+#11 DONE 0.1s
+
+
+
+#12 [8/8] COPY tests/automated/ ./tests/automated/
+
+#12 DONE 0.1s
+
+
+
+#13 exporting to image
+
+#13 exporting layers
+
+#13 exporting layers 2.3s done
+
+#13 exporting manifest sha256:f3ef4943d1638ee924e846b06987a2acfa678bf26d1b5483b0f32500645e2204 0.0s done
+
+#13 exporting config sha256:9d5ba0f4a14aa34cb479eb2e16d1df14fbc38fd6150316b35c5d3bff65096144 0.0s done
+
+#13 exporting attestation manifest sha256:3a8a7ee7fa76cc6a5229c5b4008e7096e272224ce4d61fc8e98d723df1a4f739 0.0s done
+
+#13 exporting manifest list sha256:3f2941cccd91455c6b566ca74818d0c3884d760effd71dad29d8b99e96d71800
+
+#13 exporting manifest list sha256:3f2941cccd91455c6b566ca74818d0c3884d760effd71dad29d8b99e96d71800 0.0s done
+
+#13 naming to docker.io/library/pz9-program-tests:local done
+
+#13 unpacking to docker.io/library/pz9-program-tests:local
+
+#13 unpacking to docker.io/library/pz9-program-tests:local 0.4s done
+
+#13 DONE 2.9s
+
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree
+
+Exit code: 0

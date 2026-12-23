@@ -1,0 +1,145 @@
+#0 building with "desktop-linux" instance using docker driver
+
+
+
+#1 [internal] load build definition from Dockerfile.test
+
+#1 transferring dockerfile: 465B 0.0s done
+
+#1 DONE 0.0s
+
+
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+
+#2 DONE 0.7s
+
+
+
+#3 [internal] load .dockerignore
+
+#3 transferring context: 102B 0.0s done
+
+#3 DONE 0.0s
+
+
+
+#4 [internal] load build context
+
+#4 transferring context: 2.08kB 0.0s done
+
+#4 DONE 0.1s
+
+
+
+#5 [1/7] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+
+#5 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+
+#5 DONE 0.0s
+
+
+
+#6 [2/7] WORKDIR /app
+
+#6 CACHED
+
+
+
+#7 [3/7] COPY requirements.txt requirements-dev.txt ./
+
+#7 DONE 0.0s
+
+
+
+#8 [4/7] RUN python -m pip install --no-cache-dir -r requirements-dev.txt && useradd --create-home --uid 10001 appuser
+
+#8 2.739 Collecting pytest==9.0.2 (from -r requirements-dev.txt (line 2))
+
+#8 4.107   Downloading pytest-9.0.2-py3-none-any.whl.metadata (7.6 kB)
+
+#8 4.236 Collecting iniconfig>=1.0.1 (from pytest==9.0.2->-r requirements-dev.txt (line 2))
+
+#8 5.629   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+
+#8 5.815 Collecting packaging>=22 (from pytest==9.0.2->-r requirements-dev.txt (line 2))
+
+#8 5.878   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+
+#8 6.106 Collecting pluggy<2,>=1.5 (from pytest==9.0.2->-r requirements-dev.txt (line 2))
+
+#8 6.177   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+
+#8 6.406 Collecting pygments>=2.7.2 (from pytest==9.0.2->-r requirements-dev.txt (line 2))
+
+#8 6.469   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+
+#8 6.531 Downloading pytest-9.0.2-py3-none-any.whl (374 kB)
+
+#8 7.100 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+
+#8 7.168 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+
+#8 7.315 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+
+#8 7.679 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+
+#8 8.495    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.5 MB/s eta 0:00:00
+
+#8 8.528 Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+
+#8 9.796 Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.0.2
+
+#8 9.796 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+#8 10.91
+
+#8 10.91 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+
+#8 10.91 [notice] To update, run: pip install --upgrade pip
+
+#8 DONE 11.3s
+
+
+
+#9 [5/7] COPY projects/src/ ./projects/src/
+
+#9 DONE 0.1s
+
+
+
+#10 [6/7] COPY pytest.ini ./
+
+#10 DONE 0.1s
+
+
+
+#11 [7/7] COPY tests/automated/ ./tests/automated/
+
+#11 DONE 0.1s
+
+
+
+#12 exporting to image
+
+#12 exporting layers
+
+#12 exporting layers 1.0s done
+
+#12 exporting manifest sha256:a6eb588339ec71a590760a625a303a7d95d2c021f7ec9a5afeb76ce2f51bb1b3 0.0s done
+
+#12 exporting config sha256:fced763cda6899f9a40478b6a12eeae7bb0f0b7364cb05815a2cb8cdd84bdc80 0.0s done
+
+#12 exporting attestation manifest sha256:923234c68a317fb41337c4cc7445de5fff60cb8c2b3c74cc2202e37ed8e19884 0.1s done
+
+#12 exporting manifest list sha256:fd8fd91c2e579ebb37abad8d52e8edddde9c5d4af5f04b773cf772f4590e8f11
+
+#12 exporting manifest list sha256:fd8fd91c2e579ebb37abad8d52e8edddde9c5d4af5f04b773cf772f4590e8f11 0.0s done
+
+#12 naming to docker.io/library/pz9-http-tests:local done
+
+#12 unpacking to docker.io/library/pz9-http-tests:local
+
+#12 unpacking to docker.io/library/pz9-http-tests:local 0.9s done
+
+#12 DONE 2.1s
