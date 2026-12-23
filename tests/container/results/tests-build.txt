@@ -1,0 +1,59 @@
+Дата: 2026-12-24T01:24:17.418060+03:00
+Коммит: 01b54ef3277e66310451d2fa2ce1c82a9b4078eb
+Команда: docker build -f Dockerfile.test -t pz9-tests:local .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.test
+#1 transferring dockerfile:
+#1 transferring dockerfile: 531B 0.2s done
+#1 DONE 0.4s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 2.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 404B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 55.96kB 0.1s done
+#4 DONE 0.1s
+
+#5 [1/8] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#5 DONE 0.1s
+
+#6 [4/8] RUN python -m pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt     && useradd --create-home --uid 10001 appuser
+#6 CACHED
+
+#7 [2/8] WORKDIR /app
+#7 CACHED
+
+#8 [6/8] COPY projects/src/ ./projects/src/
+#8 CACHED
+
+#9 [3/8] COPY requirements.txt requirements-dev.txt ./
+#9 CACHED
+
+#10 [5/8] COPY modules/ ./modules/
+#10 CACHED
+
+#11 [7/8] COPY pytest.ini ./
+#11 CACHED
+
+#12 [8/8] COPY tests/automated/ ./tests/automated/
+#12 DONE 0.1s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.3s done
+#13 exporting manifest sha256:5131d65b9ab4fd47dd0b9756900f2837d0ab31a4bbab14ed47775d47f41020a4 0.0s done
+#13 exporting config sha256:38c1bb250ab6bbc6e78b5bdb143a9bd625e64c5d1904a47c47b7e2bb09e940e3 0.0s done
+#13 exporting attestation manifest sha256:3a423616f5b0b7497f6dce069113716c6f25e1fc98b0d38eb51606e254b44f18
+#13 exporting attestation manifest sha256:3a423616f5b0b7497f6dce069113716c6f25e1fc98b0d38eb51606e254b44f18 0.0s done
+#13 exporting manifest list sha256:f5e155dd23958074b389dc2d282dc5ddde42b2f94517ab76ac023c9ebbcf568f 0.0s done
+#13 naming to docker.io/library/pz9-tests:local done
+#13 unpacking to docker.io/library/pz9-tests:local 0.1s done
+#13 DONE 0.5s
+
+Exit code: 0
